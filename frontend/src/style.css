@@ -1,13 +1,26 @@
 
-/* SAFEHER Login and Register */
+/* =========================================
+   SAFEHER - Authentication UI
+   Premium Navy / Blue / Teal Theme
+========================================= */
 
 .auth-layout {
+  width: 100%;
   max-width: 480px;
   margin: 0 auto 55px;
+  padding: 0 12px;
 }
 
 .auth-panel {
-  padding: 28px;
+  padding: 30px;
+  border: 1px solid rgba(105, 160, 205, 0.18);
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 39, 65, 0.96),
+    rgba(8, 23, 42, 0.98)
+  );
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.28);
 }
 
 .auth-tabs {
@@ -16,67 +29,128 @@
   gap: 8px;
   margin-bottom: 28px;
   padding: 5px;
-  background: #08172a;
-  border-radius: 12px;
+  background: #071426;
+  border: 1px solid #1b3550;
+  border-radius: 13px;
 }
 
 .auth-tab {
   border: 0;
   border-radius: 9px;
-  padding: 12px;
-  color: #9db0c8;
+  padding: 13px 10px;
+  color: #91a8c1;
   background: transparent;
   cursor: pointer;
-  font: 600 13px 'DM Sans';
+  font: 600 13px 'DM Sans', sans-serif;
+  transition: 0.2s ease;
+}
+
+.auth-tab:hover {
+  color: #ffffff;
+  background: rgba(65, 125, 165, 0.15);
 }
 
 .auth-tab.active {
-  background: #263e5a;
-  color: #fff;
+  color: #ffffff;
+  background: linear-gradient(135deg, #176b83, #245b91);
+  box-shadow: 0 4px 15px rgba(20, 125, 155, 0.2);
 }
 
 .auth-form {
   display: grid;
-  gap: 11px;
+  gap: 12px;
+  animation: authFadeIn 0.25s ease;
 }
 
 .auth-form h2 {
-  font: 700 23px Manrope;
-  margin: 5px 0 12px;
+  color: #f2f8ff;
+  font: 700 25px 'Manrope', sans-serif;
+  letter-spacing: -0.5px;
+  margin: 5px 0 8px;
 }
 
 .auth-form label {
-  color: #aebed1;
+  color: #b5c8dc;
   font-size: 12px;
   font-weight: 600;
 }
 
 .auth-form input {
+  box-sizing: border-box;
   width: 100%;
-  background: #08172a;
-  border: 1px solid #2a405b;
-  border-radius: 10px;
-  padding: 13px;
-  color: #fff;
+  min-height: 46px;
+  background: #071629;
+  border: 1px solid #29435e;
+  border-radius: 11px;
+  padding: 13px 14px;
+  color: #ffffff;
   outline: none;
-  font: 13px 'DM Sans';
+  font: 13px 'DM Sans', sans-serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form input::placeholder {
+  color: #71869e;
 }
 
 .auth-form input:focus {
-  border-color: #709bc5;
+  border-color: #32b8c5;
+  box-shadow: 0 0 0 3px rgba(50, 184, 197, 0.12);
 }
 
 .auth-form .primary {
   margin-top: 12px;
-  min-height: 43px;
+  min-height: 46px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #168b9b, #276fc0);
+  color: #ffffff;
+  font: 700 13px 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.auth-form .primary:hover {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
 }
 
 .auth-note {
-  color: #8195af;
+  color: #8fa5bd;
   font-size: 11px;
-  line-height: 1.6;
+  line-height: 1.7;
   text-align: center;
+  margin-top: 8px;
 }
+
+/* OTP input */
+
+#otp-code {
+  text-align: center;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 9px;
+  padding-left: 20px;
+}
+
+/* Back button */
+
+#back-register {
+  border: 1px solid #31516d;
+  border-radius: 10px;
+  min-height: 42px;
+  padding: 10px;
+  color: #b9d5e8;
+  background: #102b43;
+  font: 600 12px 'DM Sans', sans-serif;
+  cursor: pointer;
+}
+
+#back-register:hover {
+  background: #193b57;
+}
+
+/* User area */
 
 .user-area {
   display: flex;
@@ -96,7 +170,7 @@
   color: #ff8792;
   padding: 9px 13px;
   border-radius: 9px;
-  font: 600 11px 'DM Sans';
+  font: 600 11px 'DM Sans', sans-serif;
   cursor: pointer;
 }
 
@@ -109,13 +183,34 @@ button:disabled {
   cursor: not-allowed;
 }
 
-@media(max-width:760px) {
+/* Animation */
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 760px) {
   .auth-layout {
     padding: 0 4px;
+    margin-bottom: 30px;
   }
 
   .auth-panel {
-    padding: 20px;
+    padding: 21px 18px;
+    border-radius: 17px;
+  }
+
+  .auth-form h2 {
+    font-size: 22px;
   }
 
   .user-area {
@@ -131,5 +226,20 @@ button:disabled {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-panel {
+    padding: 18px 14px;
+  }
+
+  .auth-tab {
+    font-size: 12px;
+    padding: 11px 6px;
+  }
+
+  #otp-code {
+    letter-spacing: 6px;
   }
 }
